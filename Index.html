@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rana Ma'moon — Cybersecurity Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --surface: #0f1620;
+    --surface-2: #131c28;
+    --line: #223040;
+    --line-soft: #1a2530;
+    --text: #dbe4ec;
+    --text-dim: #7c8ea1;
+    --text-faint: #4d5c6d;
+    --amber: #e8a94a;
+    --amber-dim: #a97b3a;
+    --teal: #4fd1c5;
+    --red: #e06c5c;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+  }
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  section{padding:88px 0;}
+  @media (max-width:640px){ section{padding:56px 0;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--amber-dim);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--amber);
+    box-shadow:0 0 8px var(--amber);
+  }
+  h2{
+    font-family:var(--mono);
+    font-size:22px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:32px;
+    display:flex; align-items:baseline; gap:12px;
+  }
+  h2 .idx{color:var(--text-faint); font-weight:400;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(10,14,20,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .nav-id{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+  }
+  .nav-id b{color:var(--text);}
+  .nav-links{display:flex; gap:24px; font-family:var(--mono); font-size:12.5px;}
+  .nav-links a{color:var(--text-dim);}
+  .nav-links a:hover{color:var(--amber); text-decoration:none;}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ===== HERO / TERMINAL ===== */
+  .hero{padding:72px 0 60px;}
+  .term{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:11px 16px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--line);
+  }
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.r{background:#e06c5c;} .dot.y{background:#e8a94a;} .dot.g{background:#5fb87a;}
+  .term-title{
+    margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+  .term-body{
+    padding:26px 28px 30px;
+    font-family:var(--mono);
+    font-size:14.5px;
+    color:var(--text-dim);
+  }
+  .term-body .ln{margin-bottom:6px;}
+  .prompt{color:var(--teal);}
+  .cmd{color:var(--text);}
+  .out-name{
+    font-size:38px;
+    font-weight:700;
+    color:var(--text);
+    letter-spacing:0.01em;
+    margin:14px 0 6px;
+  }
+  .out-role{color:var(--amber); font-size:15px; margin-bottom:16px;}
+  .caret{
+    display:inline-block; width:9px; height:18px;
+    background:var(--amber);
+    vertical-align:-3px;
+    animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+  .tagline{color:var(--text-dim); max-width:56ch; font-size:14.5px;}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px 26px;
+    margin-top:22px;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+  }
+  .hero-meta span b{color:var(--text);}
+
+  @media (max-width:640px){
+    .out-name{font-size:28px;}
+    .term-body{padding:20px;}
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:40px;}
+  @media (max-width:720px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text{color:var(--text-dim); font-size:15px;}
+  .about-text b{color:var(--text); font-weight:600;}
+  .track{
+    margin-top:26px;
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+  .track-bar{
+    margin-top:10px;
+    height:6px; background:var(--surface-2); border:1px solid var(--line);
+    border-radius:3px; overflow:hidden; display:flex;
+  }
+  .track-bar div{height:100%;}
+  .seg1{width:38%; background:var(--teal);}
+  .seg2{width:22%; background:var(--amber); opacity:0.85;}
+  .seg3{width:40%; background:var(--surface-2);}
+  .track-labels{display:flex; justify-content:space-between; margin-top:8px; font-size:11px;}
+  .stat-box{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px;
+  }
+  .stat-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:10px 0; border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono); font-size:13px;
+  }
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .k{color:var(--text-dim);}
+  .stat-row .v{color:var(--text);}
+
+  /* ===== SKILLS (scan table) ===== */
+  .scan-head{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+    display:grid; grid-template-columns:2.2fr 1fr 1.6fr;
+    padding:0 16px 10px;
+    border-bottom:1px solid var(--line);
+    text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .scan-row{
+    display:grid; grid-template-columns:2.2fr 1fr 1.6fr;
+    align-items:center;
+    padding:13px 16px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono); font-size:13.5px;
+  }
+  .scan-row:hover{background:var(--surface);}
+  .scan-row .name{color:var(--text);}
+  .status{
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--teal); font-size:12px;
+  }
+  .status::before{content:"●"; font-size:8px;}
+  .status.learning{color:var(--amber);}
+  .bar-mini{height:4px; background:var(--surface-2); border-radius:2px; overflow:hidden; width:100%;}
+  .bar-mini div{height:100%; background:var(--teal);}
+
+  .toolbelt{
+    margin-top:36px;
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .chip{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    border:1px solid var(--line); border-radius:4px;
+    padding:6px 10px;
+  }
+
+  /* ===== PROJECTS (incident log) ===== */
+  .log{border-left:1px solid var(--line); margin-left:6px;}
+  .log-entry{position:relative; padding:0 0 42px 34px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:""; position:absolute; left:-6px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--amber);
+  }
+  .log-tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--amber-dim);
+    text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+  .log-title{font-size:17px; font-weight:600; color:var(--text); margin-bottom:10px;}
+  .log-list{list-style:none; color:var(--text-dim); font-size:14px;}
+  .log-list li{position:relative; padding-left:18px; margin-bottom:6px;}
+  .log-list li::before{
+    content:"›"; position:absolute; left:0; color:var(--teal); font-family:var(--mono);
+  }
+
+  /* ===== CERTS ===== */
+  .cert-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:720px){ .cert-grid{grid-template-columns:1fr;} }
+  .cert-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:6px;
+    padding:18px; position:relative;
+  }
+  .cert-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:10.5px; color:var(--teal);
+    border:1px solid var(--teal); border-radius:20px;
+    padding:3px 9px; margin-bottom:12px;
+  }
+  .cert-name{font-size:14.5px; color:var(--text); font-weight:600; margin-bottom:4px;}
+  .cert-org{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .cert-link-row{
+    margin-top:24px;
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--surface); border:1px dashed var(--line);
+    border-radius:6px; padding:16px 20px;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+  }
+  .cert-link-row a{color:var(--amber);}
+
+  .pending{margin-top:28px;}
+  .pending-title{font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;}
+  .pending-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .pending-chip{
+    font-family:var(--mono); font-size:12px; color:var(--amber);
+    border:1px solid var(--amber-dim); border-radius:4px; padding:6px 10px;
+    background:rgba(232,169,74,0.06);
+  }
+
+  /* ===== EDUCATION ===== */
+  .edu-card{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px;
+    background:var(--surface); border:1px solid var(--line); border-radius:6px;
+    padding:24px;
+  }
+  .edu-name{font-size:16px; color:var(--text); font-weight:600; margin-bottom:4px;}
+  .edu-loc{font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+  .edu-right{text-align:right; font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+  .edu-right .years{color:var(--amber);}
+  @media (max-width:640px){ .edu-card{flex-direction:column;} .edu-right{text-align:left;} }
+
+  /* ===== CONTACT / FOOTER ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 40px;
+  }
+  .contact-title{
+    font-family:var(--mono); font-size:24px; color:var(--text); margin-bottom:10px;
+  }
+  .contact-sub{color:var(--text-dim); font-size:14.5px; margin-bottom:28px; max-width:50ch;}
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .contact-btn{
+    font-family:var(--mono); font-size:13px;
+    border:1px solid var(--line); border-radius:6px;
+    padding:12px 18px; color:var(--text);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .contact-btn:hover{border-color:var(--amber); color:var(--amber); text-decoration:none;}
+  .foot-note{
+    margin-top:40px; font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+  }
+
+  ::selection{background:var(--amber); color:var(--bg);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-id">rana@security<span style="color:var(--text-faint)">:</span><b>~$</b></div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certs</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">whoami — rana@security-lab</span>
+      </div>
+      <div class="term-body">
+        <div class="ln"><span class="prompt">rana@security-lab</span><span style="color:var(--text-faint)">:~$</span> <span class="cmd">whoami</span></div>
+        <div class="out-name">Rana Ma'moon Al Hijjaj<span class="caret"></span></div>
+        <div class="out-role">Cybersecurity Student · Penetration Testing Track</div>
+        <p class="tagline">Focused on networking, SOC analysis, digital forensics, malware analysis and IoT security — building toward Red Teaming &amp; Bug Bounty work, one CTF and one config at a time.</p>
+        <div class="hero-meta">
+          <span>📍 <b>Tafila, Jordan</b></span>
+          <span>✉ <b>ranamamoon989@gmail.com</b></span>
+          <span>☎ <b>+962 778 319 313</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 · profile</div>
+    <h2>About</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Rana is a <b>Cybersecurity student</b> at Tafila Tech University with hands-on interest across <b>networking, penetration testing, SOC analysis, digital forensics, malware analysis</b> and <b>IoT security</b>. Her current path is deliberately narrow and deep: master offensive security fundamentals now, so the door to <b>Red Teaming and Bug Bounty</b> work opens on solid footing.</p>
+        <p style="margin-top:14px;">She works comfortably across Linux (Ubuntu, Kali) and has practical exposure to the tooling of both attack and investigation — from packet capture and exploitation frameworks to disk and memory forensics.</p>
+        <div class="track">PATH TO RED TEAM</div>
+        <div class="track-bar"><div class="seg1"></div><div class="seg2"></div><div class="seg3"></div></div>
+        <div class="track-labels">
+          <span style="color:var(--teal);">Foundations — solid</span>
+          <span style="color:var(--amber);">Certifying — in progress</span>
+          <span style="color:var(--text-faint);">Red Team / Bug Bounty</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-row"><span class="k">Degree</span><span class="v">B.Sc. Cybersecurity</span></div>
+        <div class="stat-row"><span class="k">University</span><span class="v">Tafila Tech</span></div>
+        <div class="stat-row"><span class="k">Status</span><span class="v">2 semesters left</span></div>
+        <div class="stat-row"><span class="k">Track</span><span class="v">Penetration Testing</span></div>
+        <div class="stat-row"><span class="k">Languages</span><span class="v">C++ / Java / Python</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">02 · scan results</div>
+    <h2>Skills</h2>
+    <div class="scan-head">
+      <span>SKILL</span><span>STATUS</span><span>CONFIDENCE</span>
+    </div>
+    <div class="scan-row">
+      <span class="name">Penetration Testing</span>
+      <span class="status">active</span>
+      <div class="bar-mini"><div style="width:80%"></div></div>
+    </div>
+    <div class="scan-row">
+      <span class="name">Networking</span>
+      <span class="status">active</span>
+      <div class="bar-mini"><div style="width:85%"></div></div>
+    </div>
+    <div class="scan-row">
+      <span class="name">Risk Assessment</span>
+      <span class="status">active</span>
+      <div class="bar-mini"><div style="width:70%"></div></div>
+    </div>
+    <div class="scan-row">
+      <span class="name">Digital Forensics</span>
+      <span class="status">active</span>
+      <div class="bar-mini"><div style="width:65%"></div></div>
+    </div>
+    <div class="scan-row">
+      <span class="name">SOC Analysis</span>
+      <span class="status learning">building</span>
+      <div class="bar-mini"><div style="width:55%; background:var(--amber);"></div></div>
+    </div>
+    <div class="scan-row">
+      <span class="name">Malware Analysis</span>
+      <span class="status learning">building</span>
+      <div class="bar-mini"><div style="width:45%; background:var(--amber);"></div></div>
+    </div>
+
+    <div class="toolbelt">
+      <span class="chip">Nmap</span>
+      <span class="chip">WireShark</span>
+      <span class="chip">Snort</span>
+      <span class="chip">Metasploit</span>
+      <span class="chip">Autopsy</span>
+      <span class="chip">FTK Imager</span>
+      <span class="chip">Volatility</span>
+      <span class="chip">IDA Pro</span>
+      <span class="chip">Ghidra</span>
+      <span class="chip">iptables / nftables</span>
+      <span class="chip">Kali Linux</span>
+      <span class="chip">Ubuntu</span>
+      <span class="chip">Windows Admin</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 · incident log</div>
+    <h2>Projects</h2>
+    <div class="log">
+      <div class="log-entry">
+        <div class="log-tag">Network Defense</div>
+        <div class="log-title">Advanced Firewall Configuration (iptables &amp; nftables)</div>
+        <ul class="log-list">
+          <li>Configured advanced firewall rules using iptables and nftables</li>
+          <li>Implemented traffic filtering by IP address, port, and protocol</li>
+          <li>Applied security policies across incoming and outgoing traffic</li>
+          <li>Restricted unauthorized access to harden overall system security</li>
+        </ul>
+      </div>
+      <div class="log-entry">
+        <div class="log-tag">System Hardening</div>
+        <div class="log-title">Linux Kernel Hardening &amp; Security Modules</div>
+        <ul class="log-list">
+          <li>Applied kernel hardening techniques to strengthen system security</li>
+          <li>Configured security modules to close off common vulnerabilities</li>
+          <li>Restricted system access to minimize the attack surface</li>
+        </ul>
+      </div>
+      <div class="log-entry">
+        <div class="log-tag">Threat Detection</div>
+        <div class="log-title">Intrusion Detection System Implementation</div>
+        <ul class="log-list">
+          <li>Installed and configured an IDS on Linux</li>
+          <li>Monitored network traffic and analyzed security alerts</li>
+          <li>Detected suspicious activity and gained hands-on threat-monitoring experience</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">04 · verified</div>
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-badge">✓ verified</div>
+        <div class="cert-name">CRQ — Cyber Risk Quantification</div>
+        <div class="cert-org">Octopian Services</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">✓ verified</div>
+        <div class="cert-name">Arduino and Smart Systems</div>
+        <div class="cert-org">Hubot</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">✓ verified</div>
+        <div class="cert-name">Penetration Testing &amp; SOC Analysis Skills</div>
+        <div class="cert-org">Green Circle</div>
+      </div>
+    </div>
+
+    <div class="cert-link-row">
+      <span>&gt; view all certificates</span>
+      <a href="https://drive.google.com/drive/folders/17HDsbd9L54piRZXcIRcNH4Rn2xW_jMo9" target="_blank" rel="noopener" id="cert-link">open on Drive →</a>
+    </div>
+
+    <div class="pending">
+      <div class="pending-title">Currently studying toward</div>
+      <div class="pending-list">
+        <span class="pending-chip">CPTS — HTB</span>
+        <span class="pending-chip">CWPT — HTB</span>
+        <span class="pending-chip">Android Application Pentesting — HTB</span>
+        <span class="pending-chip">Introduction to Active Directory — HTB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">05 · foundation</div>
+    <h2>Education</h2>
+    <div class="edu-card">
+      <div>
+        <div class="edu-name">Tafila Tech University</div>
+        <div class="edu-loc">Bachelor's Degree, Cybersecurity — Tafila, Al-Ais</div>
+      </div>
+      <div class="edu-right">
+        <div class="years">2022 – 2027</div>
+        <div>Two semesters until graduation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's connect<span class="caret" style="height:20px;"></span></div>
+    <p class="contact-sub">Open to internships, CTFs, and collaboration on penetration testing &amp; SOC projects.</p>
+    <div class="contact-row">
+      <a class="contact-btn" href="mailto:ranamamoon989@gmail.com">✉ ranamamoon989@gmail.com</a>
+      <a class="contact-btn" href="tel:+962778319313">☎ +962 778 319 313</a>
+      <span class="contact-btn" style="cursor:default;">📍 Tafila, Jordan</span>
+    </div>
+    <div class="foot-note">// end of file — thanks for reading, rana@security-lab:~$</div>
+  </div>
+</footer>
+
+</body>
+</html>
